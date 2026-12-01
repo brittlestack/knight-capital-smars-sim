@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "brittlestack-smars-sim"
+version = "0.1.0"
+description = "Simulates the August 1, 2012 Knight Capital SMARS deployment failure and the rollback that made it worse (SEC Release No. 34-70694)."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.0",
+]
+
+[project.urls]
+Homepage = "https://brittlestack.com/episodes/knight-capital"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+smars-sim = "smars_sim.cli:main"
+
+[tool.setuptools]
+packages = ["smars_sim"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

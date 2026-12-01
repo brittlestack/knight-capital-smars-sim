@@ -1,0 +1,770 @@
+{
+  "schema_version": "1.1.0",
+  "primary_source": "SEC Release No. 34-70694 (Oct 16, 2013), File No. 3-15570, In the Matter of Knight Capital Americas LLC",
+  "disclaimer": "Educational simulation based on SEC Release No. 34-70694. Figures from the SEC order are tagged 'sec_34_70694_verified' with paragraph citations. The arrival schedule, calibration, rollback timing, and market-impact parameters are tagged 'assumed_model_param' and are not Knight Capital fill records.",
+  "primary_scenario": "rollback",
+  "sec_34_70694_verified_facts": {
+    "incident_date": {
+      "value": "2012-08-01",
+      "unit": "ISO-8601 date",
+      "provenance": "sec_34_70694_verified",
+      "source": "SEC Release No. 34-70694 (Oct 16, 2013), File No. 3-15570, In the Matter of Knight Capital Americas LLC",
+      "paragraphs": "1, 17",
+      "note": "Date NYSE Retail Liquidity Program (RLP) launched and SMARS malfunctioned."
+    },
+    "deployment_start_date": {
+      "value": "2012-07-27",
+      "unit": "ISO-8601 date",
+      "provenance": "sec_34_70694_verified",
+      "source": "SEC Release No. 34-70694 (Oct 16, 2013), File No. 3-15570, In the Matter of Knight Capital Americas LLC",
+      "paragraphs": "15",
+      "note": "Date Knight began deploying the new RLP code across SMARS servers in stages ahead of the August 1, 2012 launch."
+    },
+    "smars_server_count": {
+      "value": 8,
+      "unit": "servers",
+      "provenance": "sec_34_70694_verified",
+      "source": "SEC Release No. 34-70694 (Oct 16, 2013), File No. 3-15570, In the Matter of Knight Capital Americas LLC",
+      "paragraphs": "15",
+      "note": "Total production servers running SMARS (Knight's automated equity order router)."
+    },
+    "servers_updated_before_open": {
+      "value": 7,
+      "unit": "servers",
+      "provenance": "sec_34_70694_verified",
+      "source": "SEC Release No. 34-70694 (Oct 16, 2013), File No. 3-15570, In the Matter of Knight Capital Americas LLC",
+      "paragraphs": "15",
+      "note": "Technician copied new RLP code to 7 of 8 servers and missed 1 server; no second technician reviewed the deployment and no written review procedures existed."
+    },
+    "power_peg_discontinued_year": {
+      "value": 2003,
+      "unit": "year",
+      "provenance": "sec_34_70694_verified",
+      "source": "SEC Release No. 34-70694 (Oct 16, 2013), File No. 3-15570, In the Matter of Knight Capital Americas LLC",
+      "paragraphs": "14",
+      "note": "Year Knight stopped using legacy Power Peg while leaving dead code in SMARS."
+    },
+    "cumulative_quantity_moved_year": {
+      "value": 2005,
+      "unit": "year",
+      "provenance": "sec_34_70694_verified",
+      "source": "SEC Release No. 34-70694 (Oct 16, 2013), File No. 3-15570, In the Matter of Knight Capital Americas LLC",
+      "paragraphs": "14, 16",
+      "note": "Year Knight moved the cumulative-quantity function to an earlier point in SMARS code without retesting Power Peg (para 14), so Power Peg kept routing child orders after parent orders were filled (para 16)."
+    },
+    "repurposed_flag_year": {
+      "value": 2012,
+      "unit": "year",
+      "provenance": "sec_34_70694_verified",
+      "source": "SEC Release No. 34-70694 (Oct 16, 2013), File No. 3-15570, In the Matter of Knight Capital Americas LLC",
+      "paragraphs": "13",
+      "note": "New RLP code repurposed a flag (set to 'yes') formerly used to activate Power Peg; this simulator represents that flag as bitmask 0x01."
+    },
+    "pre_open_warning_emails": {
+      "value": 97,
+      "unit": "emails",
+      "provenance": "sec_34_70694_verified",
+      "source": "SEC Release No. 34-70694 (Oct 16, 2013), File No. 3-15570, In the Matter of Knight Capital Americas LLC",
+      "paragraphs": "19",
+      "note": "Starting at approximately 8:01 a.m. EDT, an internal Knight system generated 97 automated emails referencing SMARS and identifying an error ('Power Peg disabled'), sent to a group of Knight personnel who generally did not review them when received."
+    },
+    "pre_open_customer_order_receipt": {
+      "value": 212,
+      "unit": "parent_orders",
+      "provenance": "sec_34_70694_verified",
+      "source": "SEC Release No. 34-70694 (Oct 16, 2013), File No. 3-15570, In the Matter of Knight Capital Americas LLC",
+      "paragraphs": "21",
+      "note": "Knight received the 212 customer parent orders prior to market open for participation in opening auctions."
+    },
+    "incident_start_edt": {
+      "value": "09:30 EDT",
+      "unit": "time",
+      "provenance": "sec_34_70694_verified",
+      "source": "SEC Release No. 34-70694 (Oct 16, 2013), File No. 3-15570, In the Matter of Knight Capital Americas LLC",
+      "paragraphs": "1, 17",
+      "note": "Market open when SMARS began routing child orders for the 212 parent orders."
+    },
+    "incident_duration_minutes_approx": {
+      "value": 45,
+      "unit": "minutes",
+      "provenance": "sec_34_70694_verified",
+      "source": "SEC Release No. 34-70694 (Oct 16, 2013), File No. 3-15570, In the Matter of Knight Capital Americas LLC",
+      "paragraphs": "1, 17",
+      "note": "Approximately 45 minutes of erroneous routing starting at 09:30 AM EDT; the 10:15 AM EDT cutoff used in the simulator is a modeled approximate endpoint."
+    },
+    "rollback_uninstalled_seven_servers": {
+      "value": 7,
+      "unit": "servers",
+      "provenance": "sec_34_70694_verified",
+      "source": "SEC Release No. 34-70694 (Oct 16, 2013), File No. 3-15570, In the Matter of Knight Capital Americas LLC",
+      "paragraphs": "27",
+      "note": "In an attempt to address the problem, Knight uninstalled the new RLP code from the 7 servers where it had been deployed correctly, worsening the problem by causing additional incoming parent orders to activate Power Peg on those servers."
+    },
+    "runaway_parent_orders": {
+      "value": 212,
+      "unit": "parent_orders",
+      "provenance": "sec_34_70694_verified",
+      "source": "SEC Release No. 34-70694 (Oct 16, 2013), File No. 3-15570, In the Matter of Knight Capital Americas LLC",
+      "paragraphs": "1, 17",
+      "note": "212 customer parent orders processed by the defective Power Peg code."
+    },
+    "total_executions_reported": {
+      "value": 4000000,
+      "unit": "executions",
+      "provenance": "sec_34_70694_verified",
+      "source": "SEC Release No. 34-70694 (Oct 16, 2013), File No. 3-15570, In the Matter of Knight Capital Americas LLC",
+      "paragraphs": "1, 17",
+      "note": "More than 4 million executions resulting from the 212 parent orders."
+    },
+    "affected_stocks_total": {
+      "value": 154,
+      "unit": "stocks",
+      "provenance": "sec_34_70694_verified",
+      "source": "SEC Release No. 34-70694 (Oct 16, 2013), File No. 3-15570, In the Matter of Knight Capital Americas LLC",
+      "paragraphs": "1, 17",
+      "note": "154 stocks affected: 80 net long and 74 net short."
+    },
+    "affected_stocks_net_long": {
+      "value": 80,
+      "unit": "stocks",
+      "provenance": "sec_34_70694_verified",
+      "source": "SEC Release No. 34-70694 (Oct 16, 2013), File No. 3-15570, In the Matter of Knight Capital Americas LLC",
+      "paragraphs": "1, 17",
+      "note": "80 stocks with unwanted net long positions."
+    },
+    "affected_stocks_net_short": {
+      "value": 74,
+      "unit": "stocks",
+      "provenance": "sec_34_70694_verified",
+      "source": "SEC Release No. 34-70694 (Oct 16, 2013), File No. 3-15570, In the Matter of Knight Capital Americas LLC",
+      "paragraphs": "1, 17",
+      "note": "74 stocks with unwanted net short positions."
+    },
+    "total_shares_reported": {
+      "value": 397000000,
+      "unit": "shares",
+      "provenance": "sec_34_70694_verified",
+      "source": "SEC Release No. 34-70694 (Oct 16, 2013), File No. 3-15570, In the Matter of Knight Capital Americas LLC",
+      "paragraphs": "1, 17",
+      "note": "More than 397 million shares traded in approximately 45 minutes."
+    },
+    "net_long_position_usd": {
+      "value": 3500000000.0,
+      "unit": "USD",
+      "provenance": "sec_34_70694_verified",
+      "source": "SEC Release No. 34-70694 (Oct 16, 2013), File No. 3-15570, In the Matter of Knight Capital Americas LLC",
+      "paragraphs": "1, 17",
+      "note": "Approximately $3.5 billion net long position accumulated across 80 stocks."
+    },
+    "net_short_position_usd": {
+      "value": 3150000000.0,
+      "unit": "USD",
+      "provenance": "sec_34_70694_verified",
+      "source": "SEC Release No. 34-70694 (Oct 16, 2013), File No. 3-15570, In the Matter of Knight Capital Americas LLC",
+      "paragraphs": "1, 17",
+      "note": "Approximately $3.15 billion net short position accumulated across 74 stocks."
+    },
+    "realized_loss_usd": {
+      "value": 460000000.0,
+      "unit": "USD",
+      "provenance": "sec_34_70694_verified",
+      "source": "SEC Release No. 34-70694 (Oct 16, 2013), File No. 3-15570, In the Matter of Knight Capital Americas LLC",
+      "paragraphs": "1, 17",
+      "note": "Realized loss exceeding $460 million on the unwanted positions."
+    },
+    "sec_civil_penalty_usd": {
+      "value": 12000000.0,
+      "unit": "USD",
+      "provenance": "sec_34_70694_verified",
+      "source": "SEC Release No. 34-70694 (Oct 16, 2013), File No. 3-15570, In the Matter of Knight Capital Americas LLC",
+      "paragraphs": "Order IV",
+      "note": "Exchange Act Rule 15c3-5 (Market Access Rule) civil money penalty."
+    }
+  },
+  "assumed_model_parameters": {
+    "seed": {
+      "value": 20120801,
+      "provenance": "assumed_model_param",
+      "note": "Deterministic NumPy PRNG seed (2012-08-01)."
+    },
+    "rollback_minute_offset": {
+      "value": 20,
+      "provenance": "assumed_model_param",
+      "note": "Modeled minute offset after 09:30 AM EDT when RLP code is simultaneously uninstalled from Servers 1..7 in the rollback scenario. SEC Release 34-70694 para 27 confirms the uninstall occurred during the incident without stating an exact minute."
+    },
+    "modeled_cutoff_edt": {
+      "value": "10:15",
+      "provenance": "assumed_model_param",
+      "note": "Modeled approximate shutdown endpoint (09:30 + 45 min). SEC Release 34-70694 para 17 states the malfunction lasted approximately 45 minutes starting at 09:30 AM EDT."
+    },
+    "total_incoming_rlp_parent_orders": {
+      "value": 352,
+      "provenance": "assumed_model_param",
+      "note": "Calibration input for the synthetic 45-minute staggered router arrival schedule (multiple of 8 calibrated so default rollback at minute 20 activates exactly 212 runaway parent orders across the 154-stock calibrated universe). Historically, SEC para 21 notes Knight received the 212 customer parent orders prior to market open for opening auctions."
+    },
+    "child_executions_per_runaway_parent_per_min": {
+      "value": 1250.0,
+      "provenance": "assumed_model_param",
+      "note": "Mean child executions fired per minute per active runaway parent order."
+    },
+    "mean_shares_per_child_execution": {
+      "value": 99.25,
+      "provenance": "assumed_model_param",
+      "note": "Mean shares per child execution (calibrated near SEC 397M / 4M ratio)."
+    },
+    "avg_long_stock_price_usd": {
+      "value": 16.4,
+      "provenance": "assumed_model_param",
+      "note": "Mean undisturbed share price across the 80 calibrated buy-side symbols."
+    },
+    "avg_short_stock_price_usd": {
+      "value": 17.85,
+      "provenance": "assumed_model_param",
+      "note": "Mean undisturbed share price across the 74 calibrated sell-side symbols."
+    },
+    "base_half_spread_bps": {
+      "value": 15.0,
+      "provenance": "assumed_model_param",
+      "note": "Bid-ask half-spread crossed on aggressive child orders (basis points)."
+    },
+    "price_impact_bps_per_million_shares": {
+      "value": 305.0,
+      "provenance": "assumed_model_param",
+      "note": "Linear adverse price impact per 1M cumulative excess shares in a stock (bps)."
+    },
+    "unwind_liquidation_bps": {
+      "value": 115.0,
+      "provenance": "assumed_model_param",
+      "note": "Additional post-incident unwind slippage when exiting unwanted positions (bps)."
+    },
+    "max_single_stock_dislocation_frac": {
+      "value": 0.25,
+      "provenance": "assumed_model_param",
+      "note": "Upper cap on modeled single-stock adverse price dislocation fraction."
+    }
+  },
+  "scenarios": {
+    "baseline": {
+      "scenario": "baseline",
+      "description": "Counterfactual without rollback: Servers 1..7 keep RLP_2012 and only Server 8 runs unguarded 2005 Power Peg (1/8 = 12.5% susceptible-server share).",
+      "rollback_executed": false,
+      "rollback_timestamp_edt": null,
+      "pre_open_warning_emails": {
+        "count": 97,
+        "first_timestamp_edt": "08:01:00",
+        "last_timestamp_edt": "09:29:09",
+        "recipient_group": "knight_personnel_group_not_reviewed_on_receipt",
+        "reviewed_on_receipt": false,
+        "alerts_paged": 0
+      },
+      "server_routing_math": {
+        "defective_server_share_initial": 0.125,
+        "defective_server_share_post_rollback": 0.125,
+        "defective_share_amplification_factor": 1.0,
+        "servers_final": [
+          {
+            "server_id": 1,
+            "code_version": "RLP_2012",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": true,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 0
+          },
+          {
+            "server_id": 2,
+            "code_version": "RLP_2012",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": true,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 0
+          },
+          {
+            "server_id": 3,
+            "code_version": "RLP_2012",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": true,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 0
+          },
+          {
+            "server_id": 4,
+            "code_version": "RLP_2012",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": true,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 0
+          },
+          {
+            "server_id": 5,
+            "code_version": "RLP_2012",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": true,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 0
+          },
+          {
+            "server_id": 6,
+            "code_version": "RLP_2012",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": true,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 0
+          },
+          {
+            "server_id": 7,
+            "code_version": "RLP_2012",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": true,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 0
+          },
+          {
+            "server_id": 8,
+            "code_version": "LEGACY_POWER_PEG_2005",
+            "updated_in_july_2012_rollout": false,
+            "has_cumulative_qty_check": false,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 44
+          }
+        ]
+      },
+      "simulated_metrics": {
+        "provenance": "assumed_model_param",
+        "note": "Model outputs, driven by assumed_model_param market-impact, arrival-schedule, and execution-rate constants. gross_* covers all 352 incoming parent orders; runaway_parent_gross_* covers only the runaway parent orders processed by defective Power Peg (the population in SEC para 17); excess_* counts only executions and shares past each parent target.",
+        "total_incoming_parent_orders": 352,
+        "clean_parent_orders": 308,
+        "halted_by_2003_guard_orders": 0,
+        "runaway_parent_orders": 44,
+        "power_peg_invocations": 44,
+        "affected_stocks_total": 44,
+        "affected_stocks_net_long": 26,
+        "affected_stocks_net_short": 18,
+        "gross_executions": 1266523,
+        "runaway_parent_gross_executions": 1264105,
+        "excess_executions": 1263814,
+        "gross_shares": 125831303,
+        "runaway_parent_gross_shares": 125589503,
+        "excess_shares": 125558503,
+        "net_long_position_usd": 1212136153.48,
+        "net_short_position_usd": 824075429.78,
+        "estimated_loss_usd": 143093400.43
+      }
+    },
+    "rollback": {
+      "scenario": "rollback",
+      "description": "Historical August 1, 2012 failure mode: Server 8 starts unpatched (1/8), then Servers 1..7 uninstall RLP_2012 simultaneously at 09:50 EDT (assumed_model_param), jumping susceptible-server share from 1/8 (12.5%) to 8/8 (100.0%, exact 8.0x under uniform round-robin).",
+      "rollback_executed": true,
+      "rollback_timestamp_edt": "09:50",
+      "pre_open_warning_emails": {
+        "count": 97,
+        "first_timestamp_edt": "08:01:00",
+        "last_timestamp_edt": "09:29:09",
+        "recipient_group": "knight_personnel_group_not_reviewed_on_receipt",
+        "reviewed_on_receipt": false,
+        "alerts_paged": 0
+      },
+      "server_routing_math": {
+        "defective_server_share_initial": 0.125,
+        "defective_server_share_post_rollback": 1.0,
+        "defective_share_amplification_factor": 8.0,
+        "servers_final": [
+          {
+            "server_id": 1,
+            "code_version": "LEGACY_POWER_PEG_2005",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": false,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 24
+          },
+          {
+            "server_id": 2,
+            "code_version": "LEGACY_POWER_PEG_2005",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": false,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 24
+          },
+          {
+            "server_id": 3,
+            "code_version": "LEGACY_POWER_PEG_2005",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": false,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 24
+          },
+          {
+            "server_id": 4,
+            "code_version": "LEGACY_POWER_PEG_2005",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": false,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 24
+          },
+          {
+            "server_id": 5,
+            "code_version": "LEGACY_POWER_PEG_2005",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": false,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 24
+          },
+          {
+            "server_id": 6,
+            "code_version": "LEGACY_POWER_PEG_2005",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": false,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 24
+          },
+          {
+            "server_id": 7,
+            "code_version": "LEGACY_POWER_PEG_2005",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": false,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 24
+          },
+          {
+            "server_id": 8,
+            "code_version": "LEGACY_POWER_PEG_2005",
+            "updated_in_july_2012_rollout": false,
+            "has_cumulative_qty_check": false,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 44
+          }
+        ]
+      },
+      "simulated_metrics": {
+        "provenance": "assumed_model_param",
+        "note": "Model outputs, driven by assumed_model_param market-impact, arrival-schedule, and execution-rate constants. gross_* covers all 352 incoming parent orders; runaway_parent_gross_* covers only the runaway parent orders processed by defective Power Peg (the population in SEC para 17); excess_* counts only executions and shares past each parent target.",
+        "total_incoming_parent_orders": 352,
+        "clean_parent_orders": 140,
+        "halted_by_2003_guard_orders": 0,
+        "runaway_parent_orders": 212,
+        "power_peg_invocations": 212,
+        "affected_stocks_total": 154,
+        "affected_stocks_net_long": 80,
+        "affected_stocks_net_short": 74,
+        "gross_executions": 4010391,
+        "runaway_parent_gross_executions": 4009353,
+        "excess_executions": 4007731,
+        "gross_shares": 398132055,
+        "runaway_parent_gross_shares": 398028255,
+        "excess_shares": 397859255,
+        "net_long_position_usd": 3515160469.11,
+        "net_short_position_usd": 3143613354.98,
+        "estimated_loss_usd": 463562050.83
+      }
+    },
+    "safe_deploy": {
+      "scenario": "safe_deploy",
+      "description": "Control case: all 8/8 SMARS servers receive RLP_2012 before open (0 warning emails, 0 runaway orders, 0 excess shares, $0.00 unwanted loss).",
+      "rollback_executed": false,
+      "rollback_timestamp_edt": null,
+      "pre_open_warning_emails": {
+        "count": 0,
+        "first_timestamp_edt": null,
+        "last_timestamp_edt": null,
+        "recipient_group": null,
+        "reviewed_on_receipt": false,
+        "alerts_paged": 0
+      },
+      "server_routing_math": {
+        "defective_server_share_initial": 0.0,
+        "defective_server_share_post_rollback": 0.0,
+        "defective_share_amplification_factor": 0.0,
+        "servers_final": [
+          {
+            "server_id": 1,
+            "code_version": "RLP_2012",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": true,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 0
+          },
+          {
+            "server_id": 2,
+            "code_version": "RLP_2012",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": true,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 0
+          },
+          {
+            "server_id": 3,
+            "code_version": "RLP_2012",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": true,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 0
+          },
+          {
+            "server_id": 4,
+            "code_version": "RLP_2012",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": true,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 0
+          },
+          {
+            "server_id": 5,
+            "code_version": "RLP_2012",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": true,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 0
+          },
+          {
+            "server_id": 6,
+            "code_version": "RLP_2012",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": true,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 0
+          },
+          {
+            "server_id": 7,
+            "code_version": "RLP_2012",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": true,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 0
+          },
+          {
+            "server_id": 8,
+            "code_version": "RLP_2012",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": true,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 0
+          }
+        ]
+      },
+      "simulated_metrics": {
+        "provenance": "assumed_model_param",
+        "note": "Model outputs, driven by assumed_model_param market-impact, arrival-schedule, and execution-rate constants. gross_* covers all 352 incoming parent orders; runaway_parent_gross_* covers only the runaway parent orders processed by defective Power Peg (the population in SEC para 17); excess_* counts only executions and shares past each parent target.",
+        "total_incoming_parent_orders": 352,
+        "clean_parent_orders": 352,
+        "halted_by_2003_guard_orders": 0,
+        "runaway_parent_orders": 0,
+        "power_peg_invocations": 0,
+        "affected_stocks_total": 0,
+        "affected_stocks_net_long": 0,
+        "affected_stocks_net_short": 0,
+        "gross_executions": 2728,
+        "runaway_parent_gross_executions": 0,
+        "excess_executions": 0,
+        "gross_shares": 272800,
+        "runaway_parent_gross_shares": 0,
+        "excess_shares": 0,
+        "net_long_position_usd": 0.0,
+        "net_short_position_usd": 0.0,
+        "estimated_loss_usd": 0.0
+      }
+    },
+    "restored_2003_guard": {
+      "scenario": "restored_2003_guard",
+      "description": "Control case: Server 8 is skipped and Servers 1..7 are rolled back at 09:50 EDT, but legacy Power Peg retains its 2003 cumulative-quantity stop, halting all 212 triggered orders cleanly at parent target quantity (0 runaway orders, 0 excess shares).",
+      "rollback_executed": true,
+      "rollback_timestamp_edt": "09:50",
+      "pre_open_warning_emails": {
+        "count": 97,
+        "first_timestamp_edt": "08:01:00",
+        "last_timestamp_edt": "09:29:09",
+        "recipient_group": "knight_personnel_group_not_reviewed_on_receipt",
+        "reviewed_on_receipt": false,
+        "alerts_paged": 0
+      },
+      "server_routing_math": {
+        "defective_server_share_initial": 0.0,
+        "defective_server_share_post_rollback": 0.0,
+        "defective_share_amplification_factor": 0.0,
+        "servers_final": [
+          {
+            "server_id": 1,
+            "code_version": "LEGACY_POWER_PEG_2003_SAFE",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": true,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 0
+          },
+          {
+            "server_id": 2,
+            "code_version": "LEGACY_POWER_PEG_2003_SAFE",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": true,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 0
+          },
+          {
+            "server_id": 3,
+            "code_version": "LEGACY_POWER_PEG_2003_SAFE",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": true,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 0
+          },
+          {
+            "server_id": 4,
+            "code_version": "LEGACY_POWER_PEG_2003_SAFE",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": true,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 0
+          },
+          {
+            "server_id": 5,
+            "code_version": "LEGACY_POWER_PEG_2003_SAFE",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": true,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 0
+          },
+          {
+            "server_id": 6,
+            "code_version": "LEGACY_POWER_PEG_2003_SAFE",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": true,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 0
+          },
+          {
+            "server_id": 7,
+            "code_version": "LEGACY_POWER_PEG_2003_SAFE",
+            "updated_in_july_2012_rollout": true,
+            "has_cumulative_qty_check": true,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 0
+          },
+          {
+            "server_id": 8,
+            "code_version": "LEGACY_POWER_PEG_2003_SAFE",
+            "updated_in_july_2012_rollout": false,
+            "has_cumulative_qty_check": true,
+            "routed_parent_orders": 44,
+            "runaway_orders_triggered": 0
+          }
+        ]
+      },
+      "simulated_metrics": {
+        "provenance": "assumed_model_param",
+        "note": "Model outputs, driven by assumed_model_param market-impact, arrival-schedule, and execution-rate constants. gross_* covers all 352 incoming parent orders; runaway_parent_gross_* covers only the runaway parent orders processed by defective Power Peg (the population in SEC para 17); excess_* counts only executions and shares past each parent target.",
+        "total_incoming_parent_orders": 352,
+        "clean_parent_orders": 140,
+        "halted_by_2003_guard_orders": 212,
+        "runaway_parent_orders": 0,
+        "power_peg_invocations": 212,
+        "affected_stocks_total": 0,
+        "affected_stocks_net_long": 0,
+        "affected_stocks_net_short": 0,
+        "gross_executions": 2728,
+        "runaway_parent_gross_executions": 0,
+        "excess_executions": 0,
+        "gross_shares": 272800,
+        "runaway_parent_gross_shares": 0,
+        "excess_shares": 0,
+        "net_long_position_usd": 0.0,
+        "net_short_position_usd": 0.0,
+        "estimated_loss_usd": 0.0
+      }
+    }
+  },
+  "sec_vs_simulated_comparison": {
+    "pre_open_warning_emails": {
+      "sec_reported": 97,
+      "sec_provenance": "sec_34_70694_verified",
+      "sec_paragraphs": "19",
+      "simulated": 97,
+      "simulated_provenance": "assumed_model_param"
+    },
+    "runaway_parent_orders": {
+      "sec_reported": 212,
+      "sec_provenance": "sec_34_70694_verified",
+      "sec_paragraphs": "1, 17",
+      "simulated": 212,
+      "simulated_provenance": "assumed_model_param",
+      "calibration_note": "Calibrated input target via total_incoming_rlp_parent_orders=352 and rollback_minute_offset=20; not derived from first principles."
+    },
+    "affected_stocks_total": {
+      "sec_reported": 154,
+      "sec_provenance": "sec_34_70694_verified",
+      "sec_paragraphs": "1, 17",
+      "simulated": 154,
+      "simulated_provenance": "assumed_model_param",
+      "calibration_note": "Calibrated synthetic 154-stock universe (80 long / 74 short)."
+    },
+    "affected_stocks_net_long": {
+      "sec_reported": 80,
+      "sec_provenance": "sec_34_70694_verified",
+      "sec_paragraphs": "1, 17",
+      "simulated": 80,
+      "simulated_provenance": "assumed_model_param"
+    },
+    "affected_stocks_net_short": {
+      "sec_reported": 74,
+      "sec_provenance": "sec_34_70694_verified",
+      "sec_paragraphs": "1, 17",
+      "simulated": 74,
+      "simulated_provenance": "assumed_model_param"
+    },
+    "total_executions": {
+      "sec_reported_min": 4000000,
+      "sec_provenance": "sec_34_70694_verified",
+      "sec_paragraphs": "1, 17",
+      "population_note": "SEC para 17 reports executions from the 212 parent orders processed by defective Power Peg (matched by runaway_parent_gross_executions).",
+      "runaway_parent_gross_executions": 4009353,
+      "simulated_gross": 4010391,
+      "simulated_excess": 4007731,
+      "simulated_provenance": "assumed_model_param"
+    },
+    "total_shares": {
+      "sec_reported_min": 397000000,
+      "sec_provenance": "sec_34_70694_verified",
+      "sec_paragraphs": "1, 17",
+      "population_note": "SEC para 17 reports shares from the 212 parent orders processed by defective Power Peg (matched by runaway_parent_gross_shares).",
+      "runaway_parent_gross_shares": 398028255,
+      "simulated_gross": 398132055,
+      "simulated_excess": 397859255,
+      "simulated_provenance": "assumed_model_param"
+    },
+    "net_long_position_usd": {
+      "sec_reported_approx": 3500000000.0,
+      "sec_provenance": "sec_34_70694_verified",
+      "sec_paragraphs": "1, 17",
+      "simulated": 3515160469.11,
+      "simulated_provenance": "assumed_model_param"
+    },
+    "net_short_position_usd": {
+      "sec_reported_approx": 3150000000.0,
+      "sec_provenance": "sec_34_70694_verified",
+      "sec_paragraphs": "1, 17",
+      "simulated": 3143613354.98,
+      "simulated_provenance": "assumed_model_param"
+    },
+    "realized_loss_usd": {
+      "sec_reported_min": 460000000.0,
+      "sec_provenance": "sec_34_70694_verified",
+      "sec_paragraphs": "1, 17",
+      "simulated": 463562050.83,
+      "simulated_provenance": "assumed_model_param"
+    }
+  },
+  "rollback_amplification_experiment": {
+    "susceptible_server_share_baseline": 0.125,
+    "susceptible_server_share_after_rollback": 1.0,
+    "susceptible_server_share_jump_multiplier": 8.0,
+    "model_assumption_note": "Exact 8.0x jump applies to the susceptible-server share (1/8 -> 8/8) under uniform round-robin routing and simultaneous rollback of Servers 1..7.",
+    "runaway_parent_orders_baseline": 44,
+    "runaway_parent_orders_rollback": 212,
+    "runaway_parent_orders_ratio": 4.8182,
+    "excess_executions_baseline": 1263814,
+    "excess_executions_rollback": 4007731,
+    "excess_executions_ratio": 3.1711,
+    "excess_shares_baseline": 125558503,
+    "excess_shares_rollback": 397859255,
+    "excess_shares_ratio": 3.1687,
+    "estimated_loss_usd_baseline": 143093400.43,
+    "estimated_loss_usd_rollback": 463562050.83,
+    "estimated_loss_ratio": 3.2396
+  }
+}
