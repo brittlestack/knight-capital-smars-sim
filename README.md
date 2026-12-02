@@ -2,9 +2,14 @@
 
 On August 1, 2012, a botched deployment to SMARS, Knight Capital's automated equity order router, routed millions of unintended orders into the market over about 45 minutes, for more than 4 million executions in 154 stocks. Knight lost more than $460 million on the positions it was left holding. This is a small, deterministic Python model of that morning, written mostly to answer one question: how much worse did the rollback make it?
 
-It's the companion code for Brittle Stack episode 1. There's an interactive version that runs in the browser at <https://brittlestack.com/episodes/knight-capital>.
+## Watch the reconstruction or run it in your browser
 
-Every fact here comes from the SEC order: Release No. 34-70694, October 16, 2013, Administrative Proceeding File No. 3-15570, *In the Matter of Knight Capital Americas LLC* ([PDF](https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf)). It's short and worth reading.
+[The companion documentary and interactive simulator](https://brittlestack.com/episodes/knight-capital) put the eight servers on the same desk. Move the rollback minute to see which orders hit the retired code.
+
+[Watch on the Brittle Stack YouTube channel](https://www.youtube.com/@brittlestack) · [Get release alerts by email](https://brittlestack.com/#alerts)
+<!-- On publication, add the direct Episode 1 watch URL here: https://youtu.be/<EP01_YOUTUBE_ID> -->
+
+Knight consented to the SEC order without admitting or denying its findings. The historical figures here come from that order: Release No. 34-70694, October 16, 2013, Administrative Proceeding File No. 3-15570, *In the Matter of Knight Capital Americas LLC* ([PDF](https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf)). It's short and worth reading.
 
 ## SEC facts vs. model assumptions
 
@@ -121,6 +126,8 @@ For executions and shares, the fair comparison is the 212 runaway parents alone 
 ```
 
 If something here doesn't match the SEC order, please open an issue.
+
+[Run the browser simulator and watch the film](https://brittlestack.com/episodes/knight-capital) · [Brittle Stack on YouTube](https://www.youtube.com/@brittlestack) · [Email me the next release](https://brittlestack.com/#alerts)
 
 ## License
 
