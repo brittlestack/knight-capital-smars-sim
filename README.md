@@ -6,8 +6,7 @@ On August 1, 2012, a botched deployment to SMARS, Knight Capital's automated equ
 
 [The companion documentary and interactive simulator](https://brittlestack.com/episodes/knight-capital) put the eight servers on the same desk. Move the rollback minute to see which orders hit the retired code.
 
-[Watch on the Brittle Stack YouTube channel](https://www.youtube.com/@brittlestack) · [Get release alerts by email](https://brittlestack.com/#alerts)
-<!-- On publication, add the direct Episode 1 watch URL here: https://youtu.be/<EP01_YOUTUBE_ID> -->
+[Watch Episode 1 on YouTube](https://youtu.be/0upy5x4XDfg) · [Brittle Stack YouTube channel](https://www.youtube.com/@brittlestack) · [Get release alerts by email](https://brittlestack.com/#alerts)
 
 Knight consented to the SEC order without admitting or denying its findings. The historical figures here come from that order: Release No. 34-70694, October 16, 2013, Administrative Proceeding File No. 3-15570, *In the Matter of Knight Capital Americas LLC* ([PDF](https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf)). It's short and worth reading.
 
